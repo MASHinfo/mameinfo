@@ -19,7 +19,7 @@
 
 <center>
 <font size="6" face="Arial" color="#CCCCCC"><u>Mameinfo.dat v0.290GIT</u></font>
-<br><font size="2" face="Arial" color="#FFFFFF">Updated - 5th December 2026</font><p>
+<br><font size="2" face="Arial" color="#FFFFFF">Updated - 6th December 2026</font><p>
 <font face="Arial" color="#FFFFFF">Homepage - </font><a href="https://mashinfo.github.io/mameinfo/"><font face="Arial">mameworld.info/mameinfo</font></a><br>
 <font face="Arial">E-Mail - </font><a href="mailto:mameinfo@ewetel.net"><font face="Arial">mameinfo@ewetel.net</font></a><p>
 <img src="pics/movie.gif" border="0">&nbsp;<font size="+2" face="Times">  Visit </font><a href="https://mashinfo.github.io/mameinfo/movies/index.html"><font size="+3" face="Times">ARCADE AT THE MOVIES</font></a></p><p>
@@ -517,7 +517,7 @@
   . New games (Cocomania, Dodge Ball, Double Dragon, Flying Shark, Super Contra and World Wars) and improvements.
   . Added new reconstruction disk to Dracula's Castle (Magnet System) - Promoted game to working. Better dumps for 'A Day In Space (31/03/87)' and clone clone 'War Mission (WM 09/04/87)'. Marked 'Booby Kids (CC, Magnet System)' as BAD_DUMP because of the missing tracks (hence the different size).
 - cesclass.cpp: Use GAMEL rather than machine configuration to set layout, avoid the need for an extra derived state class.
-- chihiro.cpp: Fixed crash regression (shared\xbox.cpp). Don't crash MAME if usb is used outside of Xbox.
+- chihiro.cpp: Fixed crash regression (shared\xbox.cpp). Don't crash MAME if usb is used outside of Xbox. Added a few PCI configuration space registers to the IDE controller (shared\xbox_pci.cpp).
 - chihiro.cpp, dc_atomiswave.cpp, naomi.cpp and triforce.cpp
   . Fixed i2cmem communication (sega\naomigd.cpp). Regression likely from MAME 0.279 (Fixed (MESS) later Acclaim sport games fails I2C checks during POST (machine\i2cmem.cpp)). GPT-6.1-Sol was used as a research and debugging tool. Simplify naomigd PIC pull-up handling (sega\naomigd.cpp). Now the GDROM drive will find the CHD of the game (sega\naomigd.cpp).
   . Reworked Haze's threaded Dreamcast/Naomi/Atomiswave renderer into a safe, consistent speedup. Preliminary Sega/Videologic ELAN T&L coprocessor used on Naomi 2 (sega\315_6289.cpp). Naomi 2 games boot and run. GPT-6 Astra assisted with debugging the thread races caused by the original patch and planning and debugging the ELAN device.
