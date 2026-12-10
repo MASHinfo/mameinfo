@@ -19,7 +19,7 @@
 
 <center>
 <font size="6" face="Arial" color="#CCCCCC"><u>Mameinfo.dat v0.290GIT</u></font>
-<br><font size="2" face="Arial" color="#FFFFFF">Updated - 9th December 2026</font><p>
+<br><font size="2" face="Arial" color="#FFFFFF">Updated - 10th December 2026</font><p>
 <font face="Arial" color="#FFFFFF">Homepage - </font><a href="https://mashinfo.github.io/mameinfo/"><font face="Arial">mameworld.info/mameinfo</font></a><br>
 <font face="Arial">E-Mail - </font><a href="mailto:mameinfo@ewetel.net"><font face="Arial">mameinfo@ewetel.net</font></a><p>
 <img src="pics/movie.gif" border="0">&nbsp;<font size="+2" face="Times">  Visit </font><a href="https://mashinfo.github.io/mameinfo/movies/index.html"><font size="+3" face="Times">ARCADE AT THE MOVIES</font></a></p><p>
@@ -57,22 +57,32 @@
 
 - New games: Da Huangfeng and Moonquake (prototype)
 - New Working games: 'Sente Super System Diagnostic Cartridge'
-- New Non-Working games: Skill Games (Ver. USA-113)
-- New clones: 5x Flaming 7's (500 bonus, GSxx Cherry Bonus, Nevada Numbers) and The House of the Dead (Australia)
+- New Non-Working games: Skill Games (Ver. USA-113) and Xibu Wang (China, Ver. 107)
+- New clones: 7x Flaming 7's (500 bonus, GSxx Cherry Bonus, Nevada Numbers), Haidi Cheng (China, Ver. 2.06) and The House of the Dead (Australia)
+- New devices: hshift_helper
 - SOUND
   . QSound (HLE): Adjusted synchronisation logic (see MT08938). Added new data member to saved states (sound\qsound.cpp). Implemented icall for the recompiler (dsp16\dsp16rc.cpp).
 - goldstar.cpp
-  . Improved control panel and 3D button visuals for Cherry Master I (ver.1.01, set 1) and clone Cherry Master I (ver.1.01, set 2). Replaced flat button graphics with layered 3D beveled plastic buttons, adjust button alignment and proportions to enlarge the game screen area and fixed the labels (layout\cmaster.lay and layout\cmasterb.lay).
+  . Improved control panel and 3D button visuals for Cherry Master I (ver.1.01, set 1) and clone Cherry Master I (ver.1.01, set 2). Replaced flat button graphics with layered 3D beveled plastic buttons, adjust button alignment and proportions to enlarge the game screen area and fixed the labels. Reorder control panel buttons for consistency. Arrange the buttons in sequence and place BET and START on the right side to follow the standard Cherry Master / 8-liner cabinet layout (layout\cmaster.lay and layout\cmasterb.lay).
+  . Added new realistic control panel and 3D button visuals for clones Cherry Master I (ver.1.01, set 3) and Cherry Master I (ver.1.01, set 5). Create dedicated control panel layout with layered 3D beveled plastic buttons, placing BET/STOP and START on the right side to follow the standard Cherry Master / 8-liner cabinet layout (layout\cmasterc.lay and layout\cmasterd.lay).
   . Added realistic control panel layout for clone Super Seven (ver. 2.3) (layout\super7.lay)
+- midvunit.cpp, midzeus.cpp, seattle.cpp and vegas.cpp: Moved the driving game shifters to a shared device. Keep the gear across soft reset and don't save held buttons (shared\hshift_helper.cpp). Fixed the Cruis'n Exotica shifter so the manual transmission can be selected.
 - segas32.cpp: Implemented opaque tilemap pens ($31FF8E bits 8-11): Bits 8-11 of $31FF8E make pen 0 of NBG0-3 opaque. Opaque pen 0 pixels are drawn above the background layer and behind everything else, so they only show where all other layers (sprites included) are transparent; the highest priority opaque layer wins. Opaque NBG0/1 pen 0 also hides the tilemap layers below it. This resolves the open question about these bits: darkedge: black holes in the sky around the ships on several stages dbzvrvs: black behind Shenron on the title screen, blue patches in the sky during fights. titlef: the stats screen and title screen backgrounds. radr: black area over the mountains in the rear-view mirror. harddunk sets all four bits; output is unchanged (the previous attempt, drawing pen 0 at the layer's own priority, broke its text). Verified against arcade hardware footage for darkedge, dbzvrvs and titlef (sega\segas32_v.cpp).
+- speedatk.cpp: Use common hanaroku panel matrix
+- vgame.cpp: Dumped internal ROMs for Bian Se Long (V504CN) and Chang Mao Xiang (V104CN)
 - A-Plan: Fixed reel graphics bitplane order and colors
 - Jumbo Chance II: Decode full 512-entry color PROM. Expand palette size to 512 entries and update gfxdecode color count.
+- Mahjong games: Export the basic hanaroku panel matrix as well as the pluggable device (shared\mahjong.cpp)
+- Master's Golf: Got game booting. Assisted by Claude Opus 5.5.
 - Rushing Heroes: Fixed for loop overflow in type4_prot_w used by Rushing Heroes
 - Sente Super System Diagnostic Cartridge: Added DIPs. Correct description (mquake->sentessd). Promoted game to working
 - Description changes of Sente Super System Diagnostic Cartridge
 - Renamed (mquake) to (sentessd)
 - Dipswitch fixes in mquake.cpp
 - VGM player: Reduced delay for writing queued QSound commands (virtual\vgmplay.cpp)
+- MAME
+  . LUA engine: Expose barcode reader devices to Lua scripts. Assisted by Claude Opus 5.5 (mame\luaengine.cpp).
+  . Allow port conditions that reference subdevice ports, don't allow conditions with empty masks (emu\validity.cpp).
 
 
 
