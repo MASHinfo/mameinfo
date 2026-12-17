@@ -19,7 +19,7 @@
 
 <center>
 <font size="6" face="Arial" color="#CCCCCC"><u>Mameinfo.dat v0.290GIT</u></font>
-<br><font size="2" face="Arial" color="#FFFFFF">Updated - 16th December 2026</font><p>
+<br><font size="2" face="Arial" color="#FFFFFF">Updated - 17th December 2026</font><p>
 <font face="Arial" color="#FFFFFF">Homepage - </font><a href="https://mashinfo.github.io/mameinfo/"><font face="Arial">mameworld.info/mameinfo</font></a><br>
 <font face="Arial">E-Mail - </font><a href="mailto:mameinfo@ewetel.net"><font face="Arial">mameinfo@ewetel.net</font></a><p>
 <img src="pics/movie.gif" border="0">&nbsp;<font size="+2" face="Times">  Visit </font><a href="https://mashinfo.github.io/mameinfo/movies/index.html"><font size="+3" face="Times">ARCADE AT THE MOVIES</font></a></p><p>
@@ -57,8 +57,8 @@
 
 - New games: Da Huangfeng, Kung Fu Kid and Moonquake (prototype)
 - New Working games: 'Sente Super System Diagnostic Cartridge' and 'War III Cherry Best'
-- New Non-Working games: Skill Games (Ver. USA-113) and Xibu Wang (China, Ver. 107)
-- New clones: 9x Flaming 7's (500 bonus, Baibian Shuangkou Tebieban, GSxx Cherry Bonus, Nevada Numbers), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia) and Quizvaders (39-360-079)
+- New Non-Working games: Che Shen, Fengkuang Dou Dizhu III (set 1), Fengkuang Paodekuai, Laizi Dou Dizhu (VRender0-based hardware), Niu Ba Tianxia, Skill Games (Ver. USA-113) and Xibu Wang (China, Ver. 107)
+- New clones: Baibian Shuangkou Tebieban, Dongshizhang (China, Ver. W200), Fengkuang Dou Dizhu II Jiaqiang Ban, Fengkuang Dou Dizhu III (set 2), , 9x Flaming 7's (500 bonus, GSxx...), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia) and Quizvaders (39-360-079)
 - New devices: baibianss_io, hshift_helper, idt7024, md8412, mn1020819, mn89304_vga and mn89306_vga
 - CPU
   . Atmel ATmegaXXXX: Respect DDR when timers and SPI are set to output over GPIO ports (fixes GitHub #16827) (avr8\avr8.cpp).
@@ -69,11 +69,15 @@
   . Yamaha YMZ280B PCMD8: Don't play samples while external memory is disabled (register 0xFF bit 6) (sound\ymz280b.cpp)
   . ZOOM ZSG-2: Updates to enable streaming audio. Sample memory is now a device address space, following current MAME patterns (my own L4003 & L6028). Registers 0x1e/0x1f now write sample memory if it's RAM. Channel registers 0 and 1 read back the live playback position while a channel is active. Some minor cleanup (sound\zsg2.cpp).
 - DEVICE
+  . 3dfx Voodoo Graphics: Keep signed fog delta until after adding incoming color (GitHub #17156). Fixes fog in Silent Scope 2, Thrill Drive 2 and attract-mode dimming for on-screen text.
+  . IGS017_IGS031: Reversed protection feature used by the tarzan and starzan sets. MT9197 seems fixed to me, but would appreciate more testing. Reversed by Claude Opus 5.5 (igs\igs017_igs031.cpp).
   . VGA: Moved unchained semantics in svga_device. Fixes S3 Vision and Tseng ET4k drawing when using its own drivers (video\pc_vga.cpp).
+  . Voodoo Banshee PCI: Report production Banshee PCI revision 3 (rev < 3 inverted fogTable writes, which MAME does not emulate) (video\voodoo_pci.cpp).
 - angelkds.cpp: Added notes about BTANB and PROM usage
 - cave.cpp: Hooked up the 013 watchdog for ESP Ra.De. and Guwange. Matched the 013 interrupt cause register to an ESP Ra.De. board. Only the first word holds the causes, the other words and the unused bits read 1. Bit 3 flips at the end of every vblank. The second cause is pending after reset on ESP Ra.De. (the game clears it before enabling interrupts).
 - cle68k.cpp: Descrambled GFX and improved emulation. Assisted by Claude Opus 5.5.
 - clshroad.cpp, shettle.cpp and wiping.cpp: Changed to 2 audiocpu interrupts per frame (1 frame = 60.6hz), instead of exactly 120hz. Clash-Road's soundchip is 48khz like firebatl.
+- goldnpkr.cpp: Dumped missing ROM for clone Golden Poker Double Up (PAN Electronics)
 - goldstar.cpp
   . Improved control panel and 3D button visuals for Cherry Master I (ver.1.01, set 1) and clone Cherry Master I (ver.1.01, set 2). Replaced flat button graphics with layered 3D beveled plastic buttons, adjust button alignment and proportions to enlarge the game screen area and fixed the labels. Reorder control panel buttons for consistency. Arrange the buttons in sequence and place BET and START on the right side to follow the standard Cherry Master / 8-liner cabinet layout (layout\cmaster.lay and layout\cmasterb.lay).
   . Added new realistic control panel and 3D button visuals for clones Cherry Master I (ver.1.01, set 3) and Cherry Master I (ver.1.01, set 5). Create dedicated control panel layout with layered 3D beveled plastic buttons, placing BET/STOP and START on the right side to follow the standard Cherry Master / 8-liner cabinet layout (layout\cmasterc.lay and layout\cmasterd.lay).
@@ -90,6 +94,7 @@
   . Implemented opaque tilemap pens ($31FF8E bits 8-11): Bits 8-11 of $31FF8E make pen 0 of NBG0-3 opaque. Opaque pen 0 pixels are drawn above the background layer and behind everything else, so they only show where all other layers (sprites included) are transparent; the highest priority opaque layer wins. Opaque NBG0/1 pen 0 also hides the tilemap layers below it. This resolves the open question about these bits: darkedge: Black holes in the sky around the ships on several stages dbzvrvs: Black behind Shenron on the title screen, blue patches in the sky during fights. titlef: The stats screen and title screen backgrounds. radr: Black area over the mountains in the rear-view mirror (ID 02524). harddunk sets all four bits; output is unchanged (the previous attempt, drawing pen 0 at the layer's own priority, broke its text). Verified against arcade hardware footage for darkedge, dbzvrvs and titlef (sega\segas32_v.cpp).
   . Sprites blend with a layer below that blends with them. Implemented tilemap pen priority ($61004E bit 12). Sprites only blend with a layer below if their palette bit 15 is clear; ==, <= and >= comparisons count, always doesn't. Sprites only blend with a layer below if their palette bits above the sprite group are clear (bit 14 too in group modes C-F; fixes darkedge Statue of Liberty stage). Read the layer's blend register once (review feedback). Drop a redundant ? 1 : 0 (review feedback) (sega\segas32_v.cpp).
 - speedatk.cpp: Use common hanaroku panel matrix
+- syvg.cpp: Identified IAM2 hardware as the same base, decrypted IAM2 games, implemented peculiarities for each game and merged iam2.cpp and syvg.cpp drivers. Aided by GPT6 Astra Extra.
 - taitogn.cpp, taitopjc.cpp, taitotz.cpp and zn.cpp
   . Working sound in taitotz.cpp except raizpinj. Fixed IRQ storms and missed IRQs on the I/O CPU and more. raizpinj keeps the no-sound config due to a corrupted sound program on the dumped HDD. Stubbed the internal ROM; the on-disk sound programs are self-sufficient aside from initial setup and IRQ dispatch. Shared RAM is now an IDT7024 device with mailbox interrupts. Interleave is temporarily boosted on mailbox writes. 3D light direction and diffuse/ambient colours come from registers instead of constants. Per-pixel diffuse lighting for texture mode 0, with pre-lit colour or bump data in the other texture word. Height-mapped surfaces in texture mode 3 perturb the normal correctly now. Depth is written only for drawn pixels, which fixes some very odd Z-fighting. Back-face culling is implemented for transformed triangles. Direct-draw vertices are offset by the framebuffer's first displayed row (register 0x20000004). Cleaned up unused code and updated comments. Landing High: stubbed VGA status pending Kale adding the proper SVGA device. Updated PCB notes with the Firewire chips and hooked Firewire up to games that have it. Also removed filtering out the I/O CPU command that handles coinage/credits (taito\taitotz.cpp).
   . Dumped and added the real 64KiB boot ROM for the MN1020819 sound CPU (Taito marked E68-01). Trojan generated by Claude Opus 5.5 (taito\taitotz.cpp)
@@ -108,8 +113,9 @@
 - Sente Super System Diagnostic Cartridge: Added DIPs. Correct description (mquake->sentessd). Promoted to working.
 - Super Cross II: Dumped 4 of the 6 PLDs for clone Super Cross II (Japan, set 2)
 - UFO Catcher 7: Map I/O and YM3438 and added layout
-- Description changes of Lucky V Line (V202) and Sente Super System Diagnostic Cartridge
-- Renamed (mquake) to (sentessd) and (quizvadr) to (quizvadra)
+- Description changes of Lucky V Line (V202), Sente Super System Diagnostic Cartridge, Shenzhou Jielong (GLPK-15CN) and Zhongguo Majiang (CMJ-32CN)
+- Fixed rom names in patapata.cpp
+- Renamed (dongshiz) to (dongshiz212), (mquake) to (sentessd) and (quizvadr) to (quizvadra)
 - Dipswitch fixes in mquake.cpp
 - VGM player: Reduced delay for writing queued QSound commands (virtual\vgmplay.cpp)
 - MAME
