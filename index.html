@@ -19,7 +19,7 @@
 
 <center>
 <font size="6" face="Arial" color="#CCCCCC"><u>Mameinfo.dat v0.290GIT</u></font>
-<br><font size="2" face="Arial" color="#FFFFFF">Updated - 21st December 2026</font><p>
+<br><font size="2" face="Arial" color="#FFFFFF">Updated - 22nd December 2026</font><p>
 <font face="Arial" color="#FFFFFF">Homepage - </font><a href="https://mashinfo.github.io/mameinfo/"><font face="Arial">mameworld.info/mameinfo</font></a><br>
 <font face="Arial">E-Mail - </font><a href="mailto:mameinfo@ewetel.net"><font face="Arial">mameinfo@ewetel.net</font></a><p>
 <img src="pics/movie.gif" border="0">&nbsp;<font size="+2" face="Times">  Visit </font><a href="https://mashinfo.github.io/mameinfo/movies/index.html"><font size="+3" face="Times">ARCADE AT THE MOVIES</font></a></p><p>
@@ -56,10 +56,10 @@
 0.291GIT
 
 - New games: Da Huangfeng, Kung Fu Kid and Moonquake (prototype)
-- New Working games: Crash 'n Score/Stock Car, Golden Poker (fruits/cards, PAN Electronics), Indy 4, 'Sente Super System Diagnostic Cartridge' and 'War III Cherry Best'
+- New Working games: Cow Tipping - Shake Cattle & Roll, Crash 'n Score/Stock Car, Golden Poker (fruits/cards, PAN Electronics), Indy 4, 'Sente Super System Diagnostic Cartridge' and 'War III Cherry Best'
 - New Non-Working games: Che Shen, Fengkuang Dou Dizhu III (set 1), Fengkuang Paodekuai, Laizi Dou Dizhu (VRender0-based hardware), Manguan Jinpai (MG-26-TW), Niu Ba Tianxia, Skill Games (Ver. USA-113), Xibu Wang (China, Ver. 107) and Zongheng Sihai (GSE-596, V2.02)
-- New clones: Baibian Shuangkou Tebieban, Dongshizhang (China, Ver. W200), Fengkuang Dou Dizhu II Jiaqiang Ban, Fengkuang Dou Dizhu III (set 2), , 9x Flaming 7's (500 bonus, GSxx...), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia), Quizvaders (39-360-079) and Zhongguo Majiang (CMJ-25CN)
-- New devices: baibianss_io, crashnscore_sound, hshift_helper, idt7024, igs029, indy4_sound, md8412, mn1020819, mn89304_vga and mn89306_vga
+- New clones: Baibian Shuangkou Tebieban, Dongshizhang (China, Ver. W200), Fengkuang Dou Dizhu II Jiaqiang Ban, Fengkuang Dou Dizhu III (set 2), 9x Flaming 7's (500 bonus, GSxx...), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia), Quizvaders (39-360-079) and Zhongguo Majiang (CMJ-25CN)
+- New devices: amd_29lv640mb, baibianss_io, crashnscore_sound, floppy_525_apple, hshift_helper, idt7024, igs029, indy4_sound, mc68sz328, md8412, mn1020819, mn89304_vga and mn89306_vga
 - CPU
   . Atmel ATmegaXXXX: Respect DDR when timers and SPI are set to output over GPIO ports (fixes GitHub #16827) (avr8\avr8.cpp).
   . IBM PowerPC: Audited and fixed a bunch of alignment and little-endian bugs. The 405GP can handle misaligned loads and stores without trapping. lwbrx now follows the normal misaligned-access rules as documented. Misaligned halfword stores that hit the RAM bypass could trash part of the result. lmw/stmw were trashing the temporary address calculation in the unaligned case. lmw/stmw on the 601 and 4xx now respect their model-specific rules. lmw on the 601 loads r0 when rA is 0 (there's always another 601 special case). lmw/stmw/lswi/lswx/stswi/stswx always take an alignment exception in little-endian mode. 4xx alignment exceptions report the address in DEAR instead of DAR. Research, fixes and regression testing were assisted by Claude Opus 5.5 (powerpc\ppcdrc.cpp).
@@ -125,11 +125,15 @@
 - taitosj.cpp: Tighten up synchronization around protection MCU comms. Fixes Front Line going into anti-piracy mode. Debugging and verification on all 8 protected sets assisted by Claude Fable 5.2 (taito\taitosjsec.cpp).
 - vgame.cpp: Dumped internal ROMs for bsl, cmx and mjxy2.
 - A-Plan: Fixed reel graphics bitplane order and colors
+- Cow Tipping
+  . Honor byte writes to chip selects (#17145). Merged writes to CSA through CSD with the bus mask so a byte write preserves the other lane. Log the resulting register value. Verified with asma3k program-space word and byte writes across all four registers in a native MAME build. Based on SamDelorean's betawise/mame#4 (644291ceb). Original patch assisted by Claude Opus 5.5 (machine\mc68328.cpp).
+  . Added required AMD 29LV640MB Flash (16-bit) (machine\intelfsh.cpp) and MC68SZ328 improvements (machine/mc68328.cpp). Promoted 'Cow Tipping - Shake Cattle & Roll' to working.
 - Jumbo Chance II: Decode full 512-entry color PROM. Expand palette size to 512 entries and update gfxdecode color count.
 - Lucky 9: Added missing NEC uPD78C11 device. Identify 10.u138 ROM as ADPCM samples.
 - Lucky V Line: Decrypted and emulated game. Moved driver to misc. Claude Opus 5.5 took care of almost everything.
 - Mahjong games: Export the basic hanaroku panel matrix as well as the pluggable device (shared\mahjong.cpp)
 - Master's Golf: Got game booting. Assisted by Claude Opus 5.5.
+- Metal Soldier Isaac II: Rewrote the MCU simulation, fixing the second loop and player 2, added flip screen and cocktail support. The MCU's command protocol is now modeled: 0x80|n followed by a byte stores MCU variable n, and other bytes run a command and latch a result. At the start of every stage and life the game sends the MCU an encoded copy of the stage, current player and 2 player flag and reads it back. The previous simulation discarded this data so the Z80 malfunctioned. The player's heading comes from the input bits the game sends the MCU. Added commands 4, 5 and 7 (push direction, maze enemy corner turns, 15 degree angle sectors). The thresholds for 4 and 7 are interpolated from Z80 behavior. Flip screen and cocktail support added. Fixed swapped bg and bg2 offsets. Double-height sprite drawing is simplified. Z80/MCU comms analysis, debugging and regression testing assisted by Claude Opus 5.5.
 - Rushing Heroes: Fixed for loop overflow in type4_prot_w used by Rushing Heroes
 - Sente Super System Diagnostic Cartridge: Added DIPs. Correct description (mquake->sentessd). Promoted to working.
 - Super Cross II: Dumped 4 of the 6 PLDs for clone Super Cross II (Japan, set 2)
