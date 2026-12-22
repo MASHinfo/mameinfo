@@ -58,7 +58,8 @@
 - New games: Da Huangfeng, Kung Fu Kid and Moonquake (prototype)
 - New Working games: Cow Tipping - Shake Cattle & Roll, Crash 'n Score/Stock Car, Golden Poker (fruits/cards, PAN Electronics), Indy 4, 'Sente Super System Diagnostic Cartridge' and 'War III Cherry Best'
 - New Non-Working games: Che Shen, Fengkuang Dou Dizhu III (set 1), Fengkuang Paodekuai, Laizi Dou Dizhu (VRender0-based hardware), Manguan Jinpai (MG-26-TW), Niu Ba Tianxia, Skill Games (Ver. USA-113), Xibu Wang (China, Ver. 107) and Zongheng Sihai (GSE-596, V2.02)
-- New clones: Baibian Shuangkou Tebieban, Dongshizhang (China, Ver. W200), Fengkuang Dou Dizhu II Jiaqiang Ban, Fengkuang Dou Dizhu III (set 2), 9x Flaming 7's (500 bonus, GSxx...), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia), Quizvaders (39-360-079) and Zhongguo Majiang (CMJ-25CN)
+- New clones: Baibian Shuangkou Tebieban, Dongshizhang (China, Ver. W200), Fengkuang Dou Dizhu II Jiaqiang Ban, Fengkuang Dou Dizhu III (set 2), 10x Flaming 7's (500 bonus, GSxx...), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia), Quizvaders (39-360-079), Super Dou Di Zhu Special (V120CN), Super Dou Di Zhu Special (V123CN), Super Dou Di Zhu Special (V127CN, set 2),
+Super Dou Di Zhu Special (V127CN, set 3), Super Dou Di Zhu Special (V127CN, set 4), Super Dou Di Zhu Special (V127CN, set 5), Super Dou Di Zhu Special (V127CN, set 6), Super Dou Di Zhu Special (V127CN, set 7), Super Dou Di Zhu Special (V200CN) and Zhongguo Majiang (CMJ-25CN)
 - New devices: amd_29lv640mb, baibianss_io, crashnscore_sound, floppy_525_apple, hshift_helper, idt7024, igs029, indy4_sound, mc68sz328, md8412, mn1020819, mn89304_vga and mn89306_vga
 - CPU
   . Atmel ATmegaXXXX: Respect DDR when timers and SPI are set to output over GPIO ports (fixes GitHub #16827) (avr8\avr8.cpp).
@@ -76,7 +77,7 @@
   . Fixed-Frequency Monochrome Monitor: Clip to cliprect, consistent pixel-center rounding and monochrome threshold. Clip clear to cliprect, clamp colv and order logmacro.h last (video\fixfreq.cpp).
   . IGS017_IGS031: Reversed protection feature used by the tarzan and starzan sets. Reversed by Claude Opus 5.5. Fixes the graphics show characters crammed onto the screen (ID 09197) (igs\igs017_igs031.cpp).
   . IGS022 encrypted DMA device: Improved emulation using the ASIC22 test found in the drgw3 program. Assisted by Claude Opus 5.5 (igs\igs022.cpp).
-  . IGS025: Unified IGS025 emulation in the already existing device implementation: Switched igs017.cpp to use the device instead of custom implementation. Hooked up IGS025 to the sets in igs_68k_023vid.cpp and igs_m027.cpp which have it. Updated all other users to new device callbacks. Assisted by Claude Opus 5.5 (igs\igs025.cpp).
+  . IGS025: Unified IGS025 emulation in the already existing device implementation: Switched igs017.cpp to use the device instead of custom implementation. Hooked up IGS025 to the sets in igs_68k_023vid.cpp and igs_m027.cpp which have it. Updated all other users to new device callbacks. Addressed feedback on previous work. Assisted by Claude Opus 5.5 (igs\igs025.cpp).
   . IGS028: Improved emulation slightly, added documentation and enabled logging for unknown commands. Assisted by Claude Opus 5.5 (igs\igs028.cpp).
   . IGS029: Created a device instead of having the code in the igs017.cpp driver. Hooked it up to clone Tarzan (V107), too. Assisted by Claude Opus 5.5 (igs\igs029.cpp).
   . VGA: Moved unchained semantics in svga_device. Fixes S3 Vision and Tseng ET4k drawing when using its own drivers (video\pc_vga.cpp).
@@ -89,6 +90,7 @@
   . Added new working atari/nl_crashnscore.cpp and atari\nl_indy4.cpp netlist drivers. crashnsc/indy4 at 200 %, sound and steering encoder. Wire crashnsc B8/K8 QA+QD motor ties and tidy nl_atari devices. Fixed indy4 swapped K4 motion PROM pins and crop 256V vertical blanking. Wire indy4 bookkeeping coin counters for stations 1-4. Assisted by GLM-5.3/5.4 (GitHub #16886). Promoted 'Crash 'n Score/Stock Car' and 'Indy 4' to working.
   . Fixed sound save/reset/noise and added coin lockouts and playtime adjusters (atari\atarittl.cpp).
 - cave.cpp: Hooked up the 013 watchdog for ESP Ra.De. and Guwange. Matched the 013 interrupt cause register to an ESP Ra.De. board. Only the first word holds the causes, the other words and the unused bits read 1. Bit 3 flips at the end of every vblank. The second cause is pending after reset on ESP Ra.De. (the game clears it before enabling interrupts).
+- cidelsa.cpp: Render the screen at the end of the display period. Fixes no player shots in Altair final boss (ID 05482). Assisted by Claude Opus 5.6 (sound\cdp1869.cpp).
 - cle68k.cpp: Descrambled GFX and improved emulation. Assisted by Claude Opus 5.5.
 - clshroad.cpp, shettle.cpp and wiping.cpp: Changed to 2 audiocpu interrupts per frame (1 frame = 60.6hz), instead of exactly 120hz. Clash-Road's soundchip is 48khz like firebatl (ID 09586).
 - goldnpkr.cpp
@@ -106,6 +108,7 @@
 - midvunit.cpp, midzeus.cpp, seattle.cpp and vegas.cpp: Moved the driving game shifters to a shared device. Keep the gear across soft reset and don't save held buttons. Added a helper to reorder the switch bits (shared\hshift_helper.cpp). Fixed the Cruis'n Exotica shifter so the manual transmission can be selected (ID 09503). Simplified inserting the shifter switches in the input port (williams\midvunit.cpp). The San Francisco Rush games (sfrush and sfrushrk) support neutral gear fine, there's no need to avoid it (williams\seattle.cpp).
 - model2.cpp: Use H-pattern shifter helper for daytona and srallyc. Also don't provide neutral for daytona - the game will keep the last gear selected (srallyc does support shifting to neutral). Use more realistic active low shifter switches.
 - model3.cpp: Fixed gear shift inputs for several games. Scud Race, Sega Rally 2 and Daytona USA 2 use the Daytona-style H-pattern shifter with three switches (up/down/left), Le Mans 24 and Dirt Devils use a sequential (up/down) shifter. Dirt Devils has a single View button.
+- mw8080bw.cpp: invaders_missle_tvca v1 is +12v (midw8080\mw8080bw_a.cpp)
 - namcos22.cpp
   . Implemented the Super System 22 spot light without spotram (alpines highscore entry). With the mixer's spot factor on and spotram off, text layer palette f pixels are light levels that darken the polygons below them after fog. Polygons with fog cancelled (cz_adjust bit 23) aren't darkened. Split update_mixer into 2 (namco\namcos22_v.cpp).
   . Implemented PDP command 0xfff9 and waiting on a goto to itself (alpinr2b titlescreen snow melting). PDP only goes on from a goto to itself while it is still a goto. A PDP wait on a goto to itself ends when that goto is overwritten (review feedback) (namco\namcos22.cpp).
@@ -125,6 +128,7 @@
 - taitosj.cpp: Tighten up synchronization around protection MCU comms. Fixes Front Line going into anti-piracy mode. Debugging and verification on all 8 protected sets assisted by Claude Fable 5.2 (taito\taitosjsec.cpp).
 - vgame.cpp: Dumped internal ROMs for bsl, cmx and mjxy2.
 - A-Plan: Fixed reel graphics bitplane order and colors
+- Clone King: Redumped bad gfx rom 
 - Cow Tipping
   . Honor byte writes to chip selects (#17145). Merged writes to CSA through CSD with the bus mask so a byte write preserves the other lane. Log the resulting register value. Verified with asma3k program-space word and byte writes across all four registers in a native MAME build. Based on SamDelorean's betawise/mame#4 (644291ceb). Original patch assisted by Claude Opus 5.5 (machine\mc68328.cpp).
   . Added required AMD 29LV640MB Flash (16-bit) (machine\intelfsh.cpp) and MC68SZ328 improvements (machine/mc68328.cpp). Promoted 'Cow Tipping - Shake Cattle & Roll' to working.
@@ -138,9 +142,9 @@
 - Sente Super System Diagnostic Cartridge: Added DIPs. Correct description (mquake->sentessd). Promoted to working.
 - Super Cross II: Dumped 4 of the 6 PLDs for clone Super Cross II (Japan, set 2)
 - UFO Catcher 7: Map I/O and YM3438 and added layout
-- Description changes of Golden Poker (fruits/cards, PAN Electronics), Lucky V Line (V202), Sente Super System Diagnostic Cartridge, Shenzhou Jielong (GLPK-15CN) and Zhongguo Majiang (CMJ-32CN)
+- Description changes of Golden Poker (fruits/cards, PAN Electronics), Lucky V Line (V202), Sente Super System Diagnostic Cartridge, Shenzhou Jielong (GLPK-15CN), Super Dou Di Zhu Special (V127CN, set 1) and Zhongguo Majiang (CMJ-32CN)
 - Fixed rom names in patapata.cpp
-- Renamed (dongshiz) to (dongshiz212), (mquake) to (sentessd) and (quizvadr) to (quizvadra)
+- Renamed (cjddzsp) to (cjddzsp128cn), (dongshiz) to (dongshiz212), (mquake) to (sentessd) and (quizvadr) to (quizvadra)
 - Dipswitch fixes in mquake.cpp
 - VGM player: Reduced delay for writing queued QSound commands (virtual\vgmplay.cpp)
 - MAME
