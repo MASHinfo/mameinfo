@@ -57,9 +57,10 @@
 
 - New games: Da Huangfeng, Kung Fu Kid, Mahjong King and Moonquake (prototype)
 - New Working games: Cow Tipping - Shake Cattle & Roll, Crash 'n Score/Stock Car, Golden Poker (fruits/cards, PAN Electronics), Indy 4, Rolling, 'Sente Super System Diagnostic Cartridge' and 'War III Cherry Best'
-- New Non-Working games: Che Shen, Fengkuang Dou Dizhu III (set 1), Fengkuang Paodekuai, Laizi Dou Dizhu (VRender0-based hardware), Manguan Jinpai (MG-26-TW), Niu Ba Tianxia, Skill Games (Ver. USA-113), Sport Challenge (ECM, Ver. 108), Wild Eagle (LSE, Ver. 103), Wild Wild West (USA, Ver. 102) and Zongheng Sihai (GSE-596, V2.02)
+- New Non-Working games: Che Shen, Fengkuang Dou Dizhu III (set 1), Fengkuang Paodekuai, Laizi Dou Dizhu (VRender0-based hardware), Manguan Jinpai (MG-26-TW), Niu Ba Tianxia, Skill Games (Ver. USA-113), Sport Challenge (ECM, Ver. 108), Wild Eagle (LSE, Ver. 103), Wild Wild West (USA, Ver. 102), Yonin-uchi Mahjong Kyoushitsu (Japan) and Zongheng Sihai (GSE-596, V2.02)
 - New clones: Baibian Shuangkou Tebieban, Dongshizhang (China, Ver. W200), Fengkuang Dou Dizhu II Jiaqiang Ban, Fengkuang Dou Dizhu III (set 2), 10x Flaming 7's (500 bonus, GSxx...), Ganbare Chinsan Ooshoubu (MC-8123A, 317-5012, different hardware), Haidi Cheng (China, Ver. 2.06), The House of the Dead (Australia), Mahjong Kyou Jidai (Japan, bugfix), Quizvaders (39-360-079), Super Dou Di Zhu Special (V120CN), Super Dou Di Zhu Special (V123CN), Super Dou Di Zhu Special (V127CN, set 2), Super Dou Di Zhu Special (V127CN, set 3), Super Dou Di Zhu Special (V127CN, set 4), Super Dou Di Zhu Special (V127CN, set 5), Super Dou Di Zhu Special (V127CN, set 6), Super Dou Di Zhu Special (V127CN, set 7), Super Dou Di Zhu Special (V200CN), Xibu Wang (China, Ver. 107) and Zhongguo Majiang (CMJ-25CN)
-- New devices: amd_29lv640mb, baibianss_io, crashnscore_sound, floppy_525_apple, hshift_helper, idt7024, igs029, indy4_sound, mc68sz328, md8412, mn1020819, mn89304_vga, mn89306_vga, ppcgekko and wmsadpcm_a14732
+- New drivers: mjkyoush.cpp and taitotx2.cpp
+- New devices: amd_29lv640mb, baibianss_io, crashnscore_sound, floppy_525_apple, hshift_helper, idt7024, igs029, indy4_sound, kiselev_eth, mc68sz328, md8412, mn1020819, mn89304_vga, mn89306_vga, ppcgekko and wmsadpcm_a14732
 - CPU
   . Atmel ATmegaXXXX: Respect DDR when timers and SPI are set to output over GPIO ports (fixes GitHub #16827) (avr8\avr8.cpp).
   . Dynamic Re-Compiling
@@ -113,7 +114,9 @@
   . 'War III Cherry Best' improvements: Fixed latch/bankswitching. Removed the game init. Added new realistic control panel and 3D button visuals. Added dedicated cards Double Up input and DIP switches. Added dedicated screen update. Fixed the D-UP fruit graphics offset. Correct Credit Limit DIP switch descriptions. Added Tobacco Counter in Stats DIP switch. Added technical notes. Promoted 'War III Cherry Best' to working.
   . Improved "New Lucky 8 Lines (1 player)" control panel and 3D button visuals. Replaced flat button graphics with layered 3D beveled plastic buttons and reorder buttons to follow the standard layout with BET and START on the right side (layout\lucky8p1.lay). Reorganized code and move misplaced functions (igs\goldstar.cpp).
   . Improvements to clone Rolling: Added clickable realistic 3D control panel layout. Create dedicated inputs from scratch. Added NVRAM support. Documented service modes. Hopper support. Enable Payout and Keyout modes. Added dipswitches. Promoted clone Rolling to working.
+- guab.cpp: Added new working software list item Give us a Break (11th edition) (hash\guab.xml).
 - igs017.cpp: Removed unneeded, commented out ROM patches, improved documentation for spkrform and enabled NVRAM for remaining sets (BTANB: ibblockf doesn't preserve credits after reset). spkrform and iqblockf analysis by Claude Opus 5.5.
+- kickgoal.cpp: Fixed EEPROM hookup. Settings now save and load properly. Claude Opus 5.6 assisted with debugging the drivers issues and analysis of kickgoal's weird hookup.
 - midvunit.cpp, midzeus.cpp, seattle.cpp and vegas.cpp: Moved the driving game shifters to a shared device. Keep the gear across soft reset and don't save held buttons. Added a helper to reorder the switch bits (shared\hshift_helper.cpp). Fixed the Cruis'n Exotica shifter so the manual transmission can be selected (ID 09503). Simplified inserting the shifter switches in the input port (williams\midvunit.cpp). The San Francisco Rush games (sfrush and sfrushrk) support neutral gear fine, there's no need to avoid it (williams\seattle.cpp).
 - model2.cpp: Use H-pattern shifter helper for daytona and srallyc. Also don't provide neutral for daytona - the game will keep the last gear selected (srallyc does support shifting to neutral). Use more realistic active low shifter switches.
 - model3.cpp: Fixed gear shift inputs for several games. Scud Race, Sega Rally 2 and Daytona USA 2 use the Daytona-style H-pattern shifter with three switches (up/down/left), Le Mans 24 and Dirt Devils use a sequential (up/down) shifter. Dirt Devils has a single View button.
@@ -122,9 +125,11 @@
   . Implemented the Super System 22 spot light without spotram (alpines highscore entry). With the mixer's spot factor on and spotram off, text layer palette f pixels are light levels that darken the polygons below them after fog. Polygons with fog cancelled (cz_adjust bit 23) aren't darkened. Split update_mixer into 2 (namco\namcos22_v.cpp).
   . Implemented PDP command 0xfff9 and waiting on a goto to itself (alpinr2b titlescreen snow melting). PDP only goes on from a goto to itself while it is still a goto. A PDP wait on a goto to itself ends when that goto is overwritten (review feedback) (namco\namcos22.cpp).
 - pgm.cpp: Various fixes for kovplus: Fixed soft lock inside of the wang ping wine cave where player couldn't exit due to improperly calculated exit trigger coordinates derived from IGS protection chip arithmetic. Fixed soft lock inside the fire sword room where player couldn't exit due to improperly calculated exit trigger coordinates derived from IGS protection chip arithmetic. Fixed fire sword being unobtainable due to increment counter not being performed properly from arithmetic on the IGS protection chip. Fixed fire sword you can't be picked up after 10 times in the second mission with the character "ZhuGeLiang" (ID 00958) (igs\pgmprot_igs027a_type1.cpp).
+- pirates.cpp: Hook up protection and EEPROM properly for Pirates and Genix Family
 - segas32.cpp
   . Implemented opaque tilemap pens ($31FF8E bits 8-11): Bits 8-11 of $31FF8E make pen 0 of NBG0-3 opaque. Opaque pen 0 pixels are drawn above the background layer and behind everything else, so they only show where all other layers (sprites included) are transparent; the highest priority opaque layer wins. Opaque NBG0/1 pen 0 also hides the tilemap layers below it. This resolves the open question about these bits: darkedge: Black holes in the sky around the ships on several stages dbzvrvs: Black behind Shenron on the title screen, blue patches in the sky during fights. titlef: The stats screen and title screen backgrounds. radr: Black area over the mountains in the rear-view mirror (ID 02524). harddunk sets all four bits; output is unchanged (the previous attempt, drawing pen 0 at the layer's own priority, broke its text). Verified against arcade hardware footage for darkedge, dbzvrvs and titlef (sega\segas32_v.cpp).
   . Sprites blend with a layer below that blends with them. Implemented tilemap pen priority ($61004E bit 12). Sprites only blend with a layer below if their palette bit 15 is clear; ==, <= and >= comparisons count, always doesn't. Sprites only blend with a layer below if their palette bits above the sprite group are clear (bit 14 too in group modes C-F; fixes darkedge Statue of Liberty stage). Read the layer's blend register once (review feedback). Drop a redundant ? 1 : 0 (review feedback) (sega\segas32_v.cpp).
+- skeetsht.cpp: Draw foreground layer. Base inputs and allow Pop Shot to boot.
 - speedatk.cpp: Use common hanaroku panel matrix
 - syvg.cpp: Identified IAM2 hardware as the same base, decrypted IAM2 games, implemented peculiarities for each game and merged iam2.cpp and syvg.cpp drivers. Aided by GPT6 Astra Extra.
 - taitogn.cpp, taitopjc.cpp, taitotz.cpp and zn.cpp
@@ -135,6 +140,7 @@
   . Rising-edge interrupt latches for Toshiba TMP95C063. INT1, INT2, INT3 and INT6 latch on the rising edge and do not clear on the falling edge. INT7 and INT8 inputs added. INTTR8 flag mask typo corrected (nothing uses it, but as long as I was in there...). Fixed more timer issues. The 8-bit timer prescaler taps now select the correct speed. The prescaler run bit is now read from the correct register. In 16-bit mode the upper timer counts the lower timer's overflows. Every timer match sets m_check_irqs, so interrupts are not lost. Timer 2 clock source 0 is the external TI2 input (tlcs900\tmp95c063.cpp).
   . Moved Panasonic MN8930x VGA from matsushita\kn5000.cpp (video\mn89304.cpp). Initial MN89306 hookup for clone Landing High Japan (VER.2.02O).
 - taitosj.cpp: Tighten up synchronization around protection MCU comms. Fixes Front Line going into anti-piracy mode. Debugging and verification on all 8 protected sets assisted by Claude Fable 5.2 (taito\taitosjsec.cpp).
+- taitotx/x2.cpp: Provide BIOSes for X and X2. Split X2 to separate driver. HW base has nothing in common.
 - vgame.cpp: Dumped internal ROMs for bsl, cmx and mjxy2.
 - A-Plan: Fixed reel graphics bitplane order and colors
 - Clone King: Redumped bad gfx rom 
@@ -147,16 +153,16 @@
 - Lucky 9: Added missing NEC uPD78C11 device. Identify 10.u138 ROM as ADPCM samples.
 - Lucky V Line: Decrypted and emulated game. Moved driver to misc. Claude Opus 5.5 took care of almost everything.
 - Mahjong games: Export the basic hanaroku panel matrix as well as the pluggable device (shared\mahjong.cpp)
-- Master's Golf: Got game booting. Assisted by Claude Opus 5.5.
+- Master's Golf: Got game booting. Dumped color PROMs. Correct PROM hook-up and added speech and NVRAM. Assisted by Claude Opus 5.5.
 - Metal Soldier Isaac II: Rewrote the MCU simulation, fixing the second loop and player 2, added flip screen and cocktail support. The MCU's command protocol is now modeled: 0x80|n followed by a byte stores MCU variable n, and other bytes run a command and latch a result. At the start of every stage and life the game sends the MCU an encoded copy of the stage, current player and 2 player flag and reads it back. The previous simulation discarded this data so the Z80 malfunctioned. The player's heading comes from the input bits the game sends the MCU. Added commands 4, 5 and 7 (push direction, maze enemy corner turns, 15 degree angle sectors). The thresholds for 4 and 7 are interpolated from Z80 behavior. Flip screen and cocktail support added. Fixed swapped bg and bg2 offsets. Double-height sprite drawing is simplified. Z80/MCU comms analysis, debugging and regression testing assisted by Claude Opus 5.5.
 - Rushing Heroes: Fixed for loop overflow in type4_prot_w used by Rushing Heroes
 - Sente Super System Diagnostic Cartridge: Added DIPs. Correct description (mquake->sentessd). Promoted to working.
 - Super Cross II: Dumped 4 of the 6 PLDs for clone Super Cross II (Japan, set 2)
 - UFO Catcher 7: Map I/O and YM3438 and added layout
-- Description changes of Golden Poker (fruits/cards, PAN Electronics), Lucky V Line (V202), Sente Super System Diagnostic Cartridge, Shenzhou Jielong (GLPK-15CN), Super Dou Di Zhu Special (V127CN, set 1) and Zhongguo Majiang (CMJ-32CN)
+- Description changes of Golden Poker (fruits/cards, PAN Electronics), Lucky V Line (V202), Pop Shot! (prototype), Sente Super System Diagnostic Cartridge, Shenzhou Jielong (GLPK-15CN), Skeet Shot (USA), Super Dou Di Zhu Special (V127CN, set 1) and Zhongguo Majiang (CMJ-32CN)
 - Fixed rom names in patapata.cpp
 - Renamed (cjddzsp) to (cjddzsp128cn), (dongshiz) to (dongshiz212), (mjkjidai) to (mjkjidaia), (mquake) to (sentessd) and (quizvadr) to (quizvadra)
-- Dipswitch fixes in mquake.cpp
+- Dipswitch fixes in crgolf.cpp, goldstar.cpp and mquake.cpp
 - VGM player: Reduced delay for writing queued QSound commands (virtual\vgmplay.cpp)
 - MAME
   . VIDEO RENDERING SYSTEM: Reduced allocation thrashing in some situations and fixed a long-standing malloc bomb in L.A. Machineguns. Debugging and regression testing assisted by Claude Fable 5.2 (video\poly.h).
